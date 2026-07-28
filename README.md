@@ -39,7 +39,7 @@ Perfect for streaming devices, media servers, or any Linux system with ALSA and 
 | Utility | `warm`         |   58  |   56  |    54  |    52  |    52  |   50  |   48  |   46  |   44  |    42  | Reduces harshness — good for bright headphones/speakers |
 | Utility | `bright`       |   52  |   54  |    56  |    62  |    64  |   66  |   68  |   70  |   72  |    74  | Counteracts dull sources |
 
-Values are `amixer` percentage levels across all 10 bands of the ALSA `equal` plugin. See `PRESETS` in `app.py` for the source of truth. `mpd-audio`'s `mpd-eq` helper (from `setup-alsa-equalizer.sh`) ships the identical values as built-in presets, so `mpd-eq load rock` and `/eq/rock` here apply the same settings — the two tables are kept in sync by hand across the two repos.
+Values are `amixer` percentage levels across all 10 bands of the ALSA `equal` plugin. See `PRESETS` in `app.py` for the source of truth. [mpd-audio](https://github.com/bonelifer/mpd-audio)'s `mpd-eq` helper (from `setup-alsa-equalizer.sh`) ships the identical values as built-in presets, so `mpd-eq load rock` and `/eq/rock` here apply the same settings — the two tables are kept in sync by hand across the two repos.
 
 ## Requirements
 
