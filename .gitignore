@@ -1,0 +1,5 @@
+log
+eqctl.env
+__pycache__/
+*.pyc
+

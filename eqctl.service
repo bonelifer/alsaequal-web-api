@@ -1,0 +1,16 @@
+[Unit]
+Description=Alsa Equalizer Web API
+After=sound.target
+Wants=network-online.target
+After=network.target network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 __EQCTL_HOME__/app.py
+EnvironmentFile=__EQCTL_HOME__/eqctl.env
+User=__EQCTL_USER__
+Group=__EQCTL_GROUP__
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

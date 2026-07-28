@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a problem with the ALSA Equalizer Web API
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including what you expected instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which component?
+      options:
+        - app.py (eqctl service)
+        - eqclient.py
+        - install.sh
+        - Other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: Paste any error output (from `~/bin/log`, `journalctl -u eqctl`, or the CLI). Redact credentials.
+      render: shell
+  - type: input
+    id: os-version
+    attributes:
+      label: OS / distro version
+      placeholder: Debian 12
+    validations:
+      required: false
