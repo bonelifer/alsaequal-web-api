@@ -179,12 +179,6 @@ Exits `0` and prints `OK` on success. Exits `1` and prints an error (`not recogn
 
 Inspired by [Rogier Reerink](https://github.com/rogierreerink)'s [alsaequal-web-api](https://github.com/rogierreerink/alsaequal-web-api), the original Bash + netcat implementation this project was rewritten from.
 
-## License
-
-This project is licensed under the **GNU General Public License v3.0**.
-
-See [LICENSE](LICENSE) for more information.
-
 ## Contributing
 
 Contributions are welcome!
@@ -192,3 +186,9 @@ Contributions are welcome!
 - **Bug reports**: [Open an issue](https://github.com/bonelifer/alsaequal-web-api/issues).
 - **Everything else** (questions, feature requests, ideas, general discussion): [Use Discussions](https://github.com/bonelifer/alsaequal-web-api/discussions).
 - Pull requests are welcome for bug fixes or discussed features.
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0**.
+
+See [LICENSE](LICENSE) for more information.
