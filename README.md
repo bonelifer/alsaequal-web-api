@@ -88,15 +88,13 @@ For more detail or a different routing setup (e.g. layering with `dmix` for mult
    sudo bash install.sh
    ```
    Invoking it as `bash install.sh` (rather than `sudo ./install.sh`) avoids relying on the script's execute bit.
-   This installs `python3-cherrypy3` and `libasound2-plugin-equal`, copies `app.py` to `~/bin/`, creates `~/bin/eqctl.env` from the template on first install (leaving it untouched on later reinstalls), and installs + starts the `eqctl` systemd service under your user/group.
-2. Edit `~/bin/eqctl.env` and set real credentials, then restart the service:
-   ```bash
-   sudo systemctl restart eqctl
-   ```
-3. Check status:
+   This installs `python3-cherrypy3` and `libasound2-plugin-equal`, copies `app.py` to `~/bin/`. On first install, it prompts for a username and password (confirmed by re-entry, rejecting blank values or the literal `changeme`) and writes them to `~/bin/eqctl.env` — later reinstalls leave an existing `eqctl.env` untouched. It then installs and starts the `eqctl` systemd service under your user/group.
+2. Check status:
    ```bash
    systemctl status eqctl
    ```
+
+To change credentials later, edit `~/bin/eqctl.env` directly and restart the service (`sudo systemctl restart eqctl`).
 
 ## Usage
 
@@ -113,7 +111,7 @@ curl -u changeme:changeme http://localhost:5000/eq/hip_hop
 
 `eqclient.py` is a small `requests`-based CLI that applies a preset the same way curl does above, useful for scripting or calling the API from another Python program. Requires `python3-requests` and `python3-dotenv` (`sudo apt-get install python3-requests python3-dotenv`).
 
-If `--user`/`--password` aren't given, it falls back to reading `EQCTL_USER`/`EQCTL_PASS` from an `eqctl.env` file — checked in order: an explicit `--env-file` path, `eqctl.env` next to `eqclient.py`, then `~/bin/eqctl.env` (where `install.sh` puts it). This lets you run `eqclient.py` on the same box as the service without repeating credentials on every call.
+If `--user`/`--password` aren't given, it falls back to reading `EQCTL_USER`/`EQCTL_PASS` from an `eqctl.env` file — checked in order: an explicit `--env-file` path, `eqctl.env` next to `eqclient.py`, then `~/bin/eqctl.env` (where `install.sh` puts it). This lets you run `eqclient.py` on the same box as the service without repeating credentials on every call. Calling `eqclient.py` from a *different* machine than the server needs its own `eqctl.env` — copy `eqctl.env.example` and fill in the same credentials the server was installed with.
 
 ```
 usage: eqclient.py [-h] [--host HOST] [--port PORT] [--scheme {http,https}]

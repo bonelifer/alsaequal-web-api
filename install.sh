@@ -29,10 +29,42 @@ chown "$INSTALL_USER:$INSTALL_GROUP" "$INSTALL_DIR/app.py"
 chmod 755 "$INSTALL_DIR/app.py"
 
 if [[ ! -f "$INSTALL_DIR/eqctl.env" ]]; then
-    cp "$SCRIPT_DIR/eqctl.env.example" "$INSTALL_DIR/eqctl.env"
+    echo "Set HTTP Basic Auth credentials for the eqctl web API/UI (used to log in"
+    echo "at http://<host>:5000/ and required on every curl/eqclient.py call)."
+
+    eqctl_user=""
+    while [[ -z "$eqctl_user" || "$eqctl_user" == "changeme" ]]; do
+        read -r -p "Username: " eqctl_user
+        if [[ "$eqctl_user" == "changeme" ]]; then
+            echo "'changeme' is the insecure template default - choose a real username." >&2
+            eqctl_user=""
+        fi
+    done
+
+    eqctl_pass=""
+    while true; do
+        read -r -s -p "Password: " eqctl_pass
+        echo
+        if [[ -z "$eqctl_pass" || "$eqctl_pass" == "changeme" ]]; then
+            echo "'changeme' is the insecure template default - choose a real password." >&2
+            continue
+        fi
+        read -r -s -p "Confirm password: " eqctl_pass_confirm
+        echo
+        if [[ "$eqctl_pass" != "$eqctl_pass_confirm" ]]; then
+            echo "Passwords didn't match - try again." >&2
+            continue
+        fi
+        break
+    done
+
+    cat > "$INSTALL_DIR/eqctl.env" <<EOF
+EQCTL_USER=$eqctl_user
+EQCTL_PASS=$eqctl_pass
+EOF
     chown "$INSTALL_USER:$INSTALL_GROUP" "$INSTALL_DIR/eqctl.env"
     chmod 600 "$INSTALL_DIR/eqctl.env"
-    echo "Created $INSTALL_DIR/eqctl.env from template — edit it and set real credentials before starting the service."
+    echo "Credentials saved to $INSTALL_DIR/eqctl.env."
 fi
 
 sed \
