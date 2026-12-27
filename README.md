@@ -2,6 +2,8 @@
 
 A lightweight HTTP API and web UI for controlling ALSA audio equalizer presets. Provides a browser page and a simple REST endpoint to apply predefined EQ profiles (vocal, rock, pop, jazz, classical, etc.) to your audio output.
 
+Part of [MPD Music Tools](https://github.com/bonelifer/mpd-music-tools), a list of related tools for MPD, myMPD and music libraries.
+
 Perfect for streaming devices, media servers, or any Linux system with ALSA and the `equal` plugin.
 
 ## Features
